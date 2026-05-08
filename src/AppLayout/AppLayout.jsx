@@ -4,10 +4,15 @@ import { Sidebar } from "../components/Sidebar/Sidebar";
 
 export const AppLayout = () => {
     return (
-        <div>
-            <Header />
-            <Outlet />
-            <Sidebar />
+        <div className="flex flex-col h-screen">
+            <div className="z-30">
+                <Header />
+            </div>
+
+            <div className="flex-1 flex">
+                <Sidebar />
+                <Outlet />  
+            </div>
         </div>
     )
 }
