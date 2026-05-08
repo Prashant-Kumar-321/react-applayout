@@ -1,16 +1,41 @@
-# React + Vite
+# React Layout App using CreateBrowserRouter and Outlet of React-router-dom package
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern application layout built with React Router's layout patterns, demonstrating how to structure multi-page applications with persistent header and sidebar navigation using [createBrowserRouter](https://reactrouter.com/how-the-router-works/overview) and the [Outlet](https://reactrouter.com/en/main/components/outlet) component.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project showcases a practical implementation of nested routing architecture where a persistent layout wraps dynamic page content. The header and sidebar remain fixed while different page components render based on the active route, creating a seamless navigation experience without full-page reloads.
 
-## React Compiler
+## File Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+react-layout/
+├── src/
+│   ├── AppLayout/          App layout wrapper with header and sidebar
+│   ├── components/         Individual page components and UI elements
+│   ├── routes/             Router configuration with nested routes
+│   ├── assets/             Images and static resources
+│   ├── App.jsx             Entry component with RouterProvider
+│   ├── main.jsx            React DOM render entry point
+│   └── index.css           Tailwind CSS imports
+├── public/                 Static files served at build root
+├── vite.config.js          Vite build configuration with React and Tailwind plugins
+├── eslint.config.js        Code quality linting rules
+├── package.json            Dependencies and build scripts
+└── index.html              HTML template
+```
 
-## Expanding the ESLint configuration
+**Key directories:**
+- **AppLayout/** - Contains the root layout component that applies a consistent structure across all pages
+- **components/** - Modular components including Header, Sidebar, and page-specific content
+- **routes/** - Centralized routing configuration using React Router's declarative API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Interesting Techniques
+
+- **[CSS Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)** — Uses flex layout properties like `flex-col`, `justify-between`, and `flex-1` to create responsive, flexible layouts without media queries for many cases
+- **[React Router Nested Routes](https://reactrouter.com/en/main/start/concepts)** — Demonstrates the pattern of defining child routes within a parent layout, keeping the AppLayout mounted while child content changes
+- **[React Outlet Component](https://reactrouter.com/en/main/components/outlet)** — Placeholder component that renders the matched child route, enabling layout preservation during navigation
+- **Utility-First CSS** — [Tailwind CSS](https://tailwindcss.com/) utility classes applied directly to HTML for rapid styling without writing custom CSS
+- **Functional Component Composition** — React functional components with clean export patterns for easy module reuse
+
+
